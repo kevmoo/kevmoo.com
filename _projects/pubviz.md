@@ -2,7 +2,7 @@
 name: pubviz
 repo: kevmoo/pubviz
 pub_package: pubviz
-install_command: "dart pub global activate pubviz"
+install_command: "dart install pubviz"
 featured: true
 ignore: true
 version: 6.1.0
