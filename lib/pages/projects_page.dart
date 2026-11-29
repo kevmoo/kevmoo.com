@@ -27,41 +27,31 @@ class ProjectsPage extends StatelessComponent {
       const Document.head(
         children: [link(href: '$siteUrl/projects', rel: 'canonical')],
       ),
-      div(
-        classes:
-            'bg-white dark:bg-slate-950 text-slate-700 dark:text-slate-200 '
-            'flex-1 flex flex-col min-h-screen',
-        [
-          const Header(activePath: '/projects'),
-          div(classes: 'max-w-3xl w-full mx-auto px-6 py-16 flex-1', [
-            const h1(
-              classes:
-                  'text-4xl font-black tracking-tight text-slate-950 '
-                  'dark:text-white mb-4',
-              [Component.text('Projects & Tools')],
+      div(classes: 'bg-surface text-ink flex-1 flex flex-col min-h-screen', [
+        const Header(activePath: '/projects'),
+        div(classes: 'max-w-3xl w-full mx-auto px-6 py-16 flex-1', [
+          const h1(
+            classes: 'text-4xl font-black tracking-tight text-heading mb-4',
+            [Component.text('Projects & Tools')],
+          ),
+          const p(classes: 'text-lg text-muted mb-10', [
+            Component.text(
+              'Personal open-source packages, CLI tools, '
+              'and developer configs.',
             ),
-            const p(
-              classes: 'text-lg text-slate-600 dark:text-slate-400 mb-10',
-              [
-                Component.text(
-                  'Personal open-source packages, CLI tools, '
-                  'and developer configs.',
-                ),
-              ],
-            ),
-
-            div(classes: 'grid grid-cols-1 gap-8', [
-              for (final project in allProjects)
-                ProjectCard(
-                  project: project,
-                  relatedPosts: postsByProject[project.id] ?? const [],
-                  key: ValueKey(project.id),
-                ),
-            ]),
           ]),
-          const Footer(),
-        ],
-      ),
+
+          div(classes: 'grid grid-cols-1 gap-8', [
+            for (final project in allProjects)
+              ProjectCard(
+                project: project,
+                relatedPosts: postsByProject[project.id] ?? const [],
+                key: ValueKey(project.id),
+              ),
+          ]),
+        ]),
+        const Footer(),
+      ]),
     ]);
   }
 }
@@ -107,9 +97,7 @@ class ProjectCard extends StatelessComponent {
           ]),
         ]),
         h2(classes: 'project-title', [Component.text(project.name)]),
-        div(classes: 'prose prose-slate dark:prose-invert project-desc', [
-          RawText(project.contentHtml),
-        ]),
+        div(classes: 'prose project-desc', [RawText(project.contentHtml)]),
         if (relatedPosts.isNotEmpty) ...[
           div(
             classes:
@@ -118,8 +106,8 @@ class ProjectCard extends StatelessComponent {
             [
               const div(
                 classes:
-                    'text-xs font-semibold text-slate-400 '
-                    'dark:text-slate-500 uppercase tracking-wider mb-2',
+                    'text-xs font-semibold text-muted uppercase '
+                    'tracking-wider mb-2',
                 [Component.text('Related Posts')],
               ),
               ul(classes: 'space-y-1.5', [
@@ -131,15 +119,12 @@ class ProjectCard extends StatelessComponent {
                     [
                       a(
                         href: post.permalink,
-                        classes:
-                            'hover:underline text-slate-700 '
-                            'dark:text-slate-200 font-medium flex-1',
+                        classes: 'hover:underline text-ink font-medium flex-1',
                         [Component.text(post.title)],
                       ),
                       span(
                         classes:
-                            'text-xs font-mono text-slate-400 '
-                            'dark:text-slate-500 whitespace-nowrap',
+                            'text-xs font-mono text-muted whitespace-nowrap',
                         [
                           Component.text(
                             formatReadableDate(post.date, shortMonth: true),

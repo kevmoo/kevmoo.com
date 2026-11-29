@@ -13,11 +13,9 @@ class Header extends StatelessComponent {
     Component buildNavItem(String href, String label, bool isActive) => a(
       href: href,
       classes: isActive
-          ? 'text-sm font-extrabold text-blue-600 dark:text-blue-400 '
-                'border-b-2 border-blue-600 dark:border-blue-400 pb-0.5 '
-                'transition-all'
-          : 'text-sm font-medium text-slate-500 dark:text-slate-400 '
-                'hover:text-slate-900 dark:hover:text-white '
+          ? 'text-sm font-extrabold text-accent border-b-2 border-accent '
+                'pb-0.5 transition-all'
+          : 'text-sm font-medium text-muted hover:text-heading '
                 'transition-colors',
       [Component.text(label)],
     );
@@ -41,8 +39,7 @@ class Header extends StatelessComponent {
             const a(
               href: '/',
               classes:
-                  'text-lg font-black text-slate-950 dark:text-white '
-                  'hover:text-blue-600 dark:hover:text-blue-400 '
+                  'text-lg font-black text-heading hover:text-accent '
                   'transition-colors',
               [Component.text(authorName)],
             ),
