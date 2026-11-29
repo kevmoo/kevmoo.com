@@ -18,13 +18,13 @@ class Footer extends StatelessComponent {
         div(
           classes:
               'max-w-3xl mx-auto px-6 flex items-center justify-between '
-              'text-xs text-slate-400 dark:text-slate-500',
+              'text-xs text-slate-600 dark:text-slate-400',
           [
             p([Component.text('© $currentYear $authorName.')]),
             div(
               classes:
-                  'flex items-center space-x-6 text-slate-400 '
-                  'dark:text-slate-500',
+                  'flex items-center space-x-6 text-slate-600 '
+                  'dark:text-slate-400',
               [
                 for (final link in socialLinks)
                   a(

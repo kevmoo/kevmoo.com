@@ -85,8 +85,8 @@ class Home extends StatelessComponent {
                 // Social profile animated strips
                 div(
                   classes:
-                      'profiles flex justify-center gap-6 text-slate-400 '
-                      'dark:text-slate-500',
+                      'profiles flex justify-center gap-6 text-slate-600 '
+                      'dark:text-slate-400',
                   [
                     for (final link in socialLinks)
                       _buildSocialLink(
@@ -102,15 +102,20 @@ class Home extends StatelessComponent {
             InteractivePostList(posts: clientPosts),
 
             // Footer
-            const div(classes: 'mt-16 text-center text-sm opacity-60', [
-              Component.text('Source: '),
-              a(
-                href: 'https://github.com/kevmoo/kevmoo.com/',
-                target: Target.blank,
-                attributes: {'rel': 'noopener'},
-                [Component.text('github.com/kevmoo/kevmoo.com')],
-              ),
-            ]),
+            const div(
+              classes:
+                  'mt-16 text-center text-sm text-slate-600 '
+                  'dark:text-slate-400',
+              [
+                Component.text('Source: '),
+                a(
+                  href: 'https://github.com/kevmoo/kevmoo.com/',
+                  target: Target.blank,
+                  attributes: {'rel': 'noopener'},
+                  [Component.text('github.com/kevmoo/kevmoo.com')],
+                ),
+              ],
+            ),
           ]),
         ],
       ),

@@ -132,11 +132,11 @@
   gap: 0.375rem;
 }
 
-.prose .markdown-alert-note .markdown-alert-title { color: rgb(37, 99, 235); }
-.prose .markdown-alert-tip .markdown-alert-title { color: rgb(5, 150, 105); }
+.prose .markdown-alert-note .markdown-alert-title { color: rgb(29, 78, 216); }
+.prose .markdown-alert-tip .markdown-alert-title { color: rgb(4, 120, 87); }
 .prose .markdown-alert-important .markdown-alert-title { color: rgb(109, 40, 217); }
-.prose .markdown-alert-warning .markdown-alert-title { color: rgb(217, 119, 6); }
-.prose .markdown-alert-caution .markdown-alert-title { color: rgb(220, 38, 38); }
+.prose .markdown-alert-warning .markdown-alert-title { color: rgb(146, 64, 14); }
+.prose .markdown-alert-caution .markdown-alert-title { color: rgb(185, 28, 28); }
 
 .prose .markdown-alert p:last-child {
   margin-bottom: 0;
@@ -150,7 +150,7 @@
   background-color: rgb(241, 245, 249);
   padding: 0.125rem 0.375rem;
   border-radius: 0.25rem;
-  color: rgb(219, 39, 119);
+  color: rgb(190, 24, 93);
   font-weight: 500;
 }
 
@@ -310,11 +310,53 @@
   }
   .prose a:hover {
     color: rgb(125, 211, 252);
+    border-bottom-color: rgb(125, 211, 252);
   }
   .prose blockquote {
-    color: rgb(148, 163, 184);
+    color: rgb(203, 213, 225);
     background-color: rgba(30, 41, 59, 0.5);
     border-left-color: rgb(56, 189, 248);
+  }
+  .prose .markdown-alert {
+    color: rgb(226, 232, 240);
+    border-left-color: rgb(96, 165, 250);
+    background-color: rgba(30, 58, 138, 0.25);
+  }
+  .prose .markdown-alert-note {
+    border-left-color: rgb(96, 165, 250);
+    background-color: rgba(30, 58, 138, 0.25);
+  }
+  .prose .markdown-alert-tip {
+    border-left-color: rgb(52, 211, 153);
+    background-color: rgba(6, 78, 59, 0.25);
+  }
+  .prose .markdown-alert-important {
+    border-left-color: rgb(167, 139, 250);
+    background-color: rgba(76, 29, 149, 0.25);
+  }
+  .prose .markdown-alert-warning {
+    border-left-color: rgb(251, 191, 36);
+    background-color: rgba(120, 53, 15, 0.25);
+  }
+  .prose .markdown-alert-caution {
+    border-left-color: rgb(248, 113, 113);
+    background-color: rgba(127, 29, 29, 0.25);
+  }
+  .prose .markdown-alert-note .markdown-alert-title { color: rgb(147, 197, 253); }
+  .prose .markdown-alert-tip .markdown-alert-title { color: rgb(110, 231, 183); }
+  .prose .markdown-alert-important .markdown-alert-title { color: rgb(196, 181, 253); }
+  .prose .markdown-alert-warning .markdown-alert-title { color: rgb(252, 211, 77); }
+  .prose .markdown-alert-caution .markdown-alert-title { color: rgb(252, 165, 165); }
+  .prose code {
+    background-color: rgb(30, 41, 59);
+    color: rgb(244, 114, 182);
+  }
+  .prose pre code {
+    background-color: transparent;
+    color: inherit;
+  }
+  .prose img, .prose hr {
+    border-color: rgb(51, 65, 85);
   }
   .prose th {
     color: rgb(248, 250, 252);
@@ -324,6 +366,9 @@
   .prose td {
     color: rgba(226, 232, 240, 0.9);
     border-bottom-color: rgb(51, 65, 85);
+  }
+  .prose table td:first-child, .prose table th:first-child {
+    color: rgb(248, 250, 252);
   }
 }
 
@@ -517,7 +562,7 @@
 }
 
 @utility card-date {
-  @apply font-mono text-xs text-slate-400 dark:text-slate-500 whitespace-nowrap ml-2;
+  @apply font-mono text-xs text-slate-600 dark:text-slate-400 whitespace-nowrap ml-2;
 }
 
 @utility project-card {
@@ -557,7 +602,7 @@
 }
 
 @utility year-marker-text {
-  @apply text-sky-400/90 font-black tracking-widest text-lg;
+  @apply text-blue-600 dark:text-sky-400 font-black tracking-widest text-lg;
 }
 
 @utility year-marker-line {

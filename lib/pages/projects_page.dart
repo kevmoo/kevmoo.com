@@ -118,8 +118,8 @@ class ProjectCard extends StatelessComponent {
             [
               const div(
                 classes:
-                    'text-xs font-semibold text-slate-400 '
-                    'dark:text-slate-500 uppercase tracking-wider mb-2',
+                    'text-xs font-semibold text-slate-600 '
+                    'dark:text-slate-400 uppercase tracking-wider mb-2',
                 [Component.text('Related Posts')],
               ),
               ul(classes: 'space-y-1.5', [
@@ -138,8 +138,8 @@ class ProjectCard extends StatelessComponent {
                       ),
                       span(
                         classes:
-                            'text-xs font-mono text-slate-400 '
-                            'dark:text-slate-500 whitespace-nowrap',
+                            'text-xs font-mono text-slate-600 '
+                            'dark:text-slate-400 whitespace-nowrap',
                         [
                           Component.text(
                             formatReadableDate(post.date, shortMonth: true),

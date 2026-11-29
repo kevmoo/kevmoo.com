@@ -148,7 +148,7 @@ class _InteractivePostListState extends State<InteractivePostList> {
         classes:
             'absolute right-0 top-[-6px] z-20 transition-opacity '
             'duration-150 '
-            '${isMenuOpen ? 'opacity-100' : 'opacity-50 hover:opacity-100'}',
+            '${isMenuOpen ? 'opacity-100' : 'opacity-90 hover:opacity-100'}',
         [
           div(classes: 'relative inline-block text-left', [
             // Trigger Button
@@ -166,8 +166,8 @@ class _InteractivePostListState extends State<InteractivePostList> {
                 Component.element(
                   tag: 'i',
                   classes:
-                      'fas fa-chevron-down text-xs text-slate-400 '
-                      'dark:text-slate-500 transition-transform '
+                      'fas fa-chevron-down text-xs text-slate-600 '
+                      'dark:text-slate-400 transition-transform '
                       '${isMenuOpen ? 'rotate-180' : ''}',
                   children: [],
                 ),

@@ -61,8 +61,8 @@ class PostPage extends StatelessComponent {
               href: '/',
               classes:
                   'inline-flex items-center space-x-2 text-xs font-bold '
-                  'text-slate-400 hover:text-slate-900 mb-12 transition-colors '
-                  'group',
+                  'text-slate-600 dark:text-slate-400 hover:text-slate-900 '
+                  'dark:hover:text-white mb-12 transition-colors group',
               [
                 span(
                   classes: 'group-hover:-translate-x-0.5 transition-transform',
@@ -77,21 +77,21 @@ class PostPage extends StatelessComponent {
               Component.element(
                 tag: 'time',
                 classes:
-                    'text-xs font-semibold text-blue-600 uppercase '
-                    'tracking-wider mb-3 block',
+                    'text-xs font-semibold text-blue-600 dark:text-blue-400 '
+                    'uppercase tracking-wider mb-3 block',
                 children: [Component.text(dateString)],
               ),
               h1(
                 classes:
                     'text-3xl md:text-4xl font-black tracking-tight '
-                    'text-slate-950 leading-tight '
+                    'text-slate-950 dark:text-white leading-tight '
                     '${hasSubtitle ? 'mb-3' : 'mb-6'}',
                 [Component.text(post.title)],
               ),
               if (post.subTitle != null && post.subTitle!.isNotEmpty)
                 p(
                   classes:
-                      'text-lg md:text-xl text-slate-500 dark:text-slate-400 '
+                      'text-lg md:text-xl text-slate-600 dark:text-slate-400 '
                       'font-medium leading-relaxed mb-6 italic',
                   [Component.text(post.subTitle!)],
                 ),
@@ -112,9 +112,10 @@ class PostPage extends StatelessComponent {
                   ...post.tags.map(
                     (tag) => span(
                       classes:
-                          'text-xs font-semibold text-slate-400 '
-                          'px-2.5 py-0.5 border border-slate-200 '
-                          'rounded-md',
+                          'text-xs font-semibold text-slate-600 '
+                          'dark:text-slate-300 bg-slate-50 dark:bg-slate-900 '
+                          'px-2.5 py-0.5 border border-slate-300 '
+                          'dark:border-slate-700 rounded-md',
                       [Component.text(content.normalizeTag(tag))],
                     ),
                   ),
