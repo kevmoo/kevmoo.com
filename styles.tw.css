@@ -2,8 +2,6 @@
 @source "lib/**/*.dart";
 @source "_pages/about.md";
 
-/* Trigger recompilation */
-
 @theme {
   --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
 }

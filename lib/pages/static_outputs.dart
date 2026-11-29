@@ -25,35 +25,23 @@ class SitemapOutput extends StatelessComponent {
   }
 }
 
-String? _cachedCss;
-DateTime? _lastModified;
-
 class StylesOutput extends AsyncStatelessComponent {
   const StylesOutput({super.key});
 
   @override
   Future<Component> build(BuildContext context) async {
-    final inputFile = File('styles.tw.css');
-    final currentModified = inputFile.existsSync()
-        ? inputFile.lastModifiedSync()
-        : null;
-
-    if (_cachedCss == null || _lastModified != currentModified) {
-      final result = await Process.run('npx', [
-        '@tailwindcss/cli',
-        '--input',
-        'styles.tw.css',
-        '--minify',
-      ]);
-      if (result.exitCode != 0) {
-        throw Exception('Tailwind compilation failed:\n${result.stderr}');
-      }
-      _cachedCss = result.stdout as String;
-      _lastModified = currentModified;
+    final result = await Process.run('npx', [
+      '@tailwindcss/cli',
+      '--input',
+      'styles.tw.css',
+      '--minify',
+    ]);
+    if (result.exitCode != 0) {
+      throw Exception('Tailwind compilation failed:\n${result.stderr}');
     }
 
     context.setHeader('Content-Type', 'text/css; charset=utf-8');
-    context.setStatusCode(200, responseBody: _cachedCss);
+    context.setStatusCode(200, responseBody: result.stdout as String);
     return const Component.empty();
   }
 }
