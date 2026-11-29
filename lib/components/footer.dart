@@ -18,32 +18,27 @@ class Footer extends StatelessComponent {
         div(
           classes:
               'max-w-3xl mx-auto px-6 flex items-center justify-between '
-              'text-xs text-slate-600 dark:text-slate-400',
+              'text-xs text-muted',
           [
             p([Component.text('© $currentYear $authorName.')]),
-            div(
-              classes:
-                  'flex items-center space-x-6 text-slate-600 '
-                  'dark:text-slate-400',
-              [
-                for (final link in socialLinks)
-                  a(
-                    href: link.href,
-                    target: Target.blank,
-                    classes:
-                        'hover:text-sky-500 dark:hover:text-sky-400 '
-                        'transition-colors',
-                    attributes: {'title': link.title, 'rel': 'me noopener'},
-                    [
-                      Component.element(
-                        tag: 'i',
-                        classes: '${link.iconClass} text-lg',
-                        children: [],
-                      ),
-                    ],
-                  ),
-              ],
-            ),
+            div(classes: 'flex items-center space-x-6', [
+              for (final link in socialLinks)
+                a(
+                  href: link.href,
+                  target: Target.blank,
+                  classes:
+                      'hover:text-sky-500 dark:hover:text-sky-400 '
+                      'transition-colors',
+                  attributes: {'title': link.title, 'rel': 'me noopener'},
+                  [
+                    Component.element(
+                      tag: 'i',
+                      classes: '${link.iconClass} text-lg',
+                      children: [],
+                    ),
+                  ],
+                ),
+            ]),
           ],
         ),
       ],

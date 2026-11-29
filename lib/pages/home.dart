@@ -35,8 +35,8 @@ class Home extends StatelessComponent {
       ),
       div(
         classes:
-            'bg-white dark:bg-slate-950 text-slate-700 dark:text-slate-200 '
-            'min-h-screen w-full flex flex-col items-center font-sans',
+            'bg-surface text-ink min-h-screen w-full flex flex-col '
+            'items-center font-sans',
         [
           const Header(activePath: '/'),
           div(classes: 'w-full max-w-3xl flex flex-col flex-1 py-10 px-4', [
@@ -54,9 +54,7 @@ class Home extends StatelessComponent {
                       href: 'https://www.google.com/',
                       target: Target.blank,
                       attributes: {'rel': 'noopener'},
-                      classes:
-                          'text-blue-600 dark:text-blue-400 hover:underline '
-                          'font-semibold',
+                      classes: 'text-accent hover:underline font-semibold',
                       [Component.text('Google')],
                     ),
                     Component.text(' product manager for '),
@@ -64,9 +62,7 @@ class Home extends StatelessComponent {
                       href: 'https://flutter.dev',
                       target: Target.blank,
                       attributes: {'rel': 'noopener'},
-                      classes:
-                          'text-blue-600 dark:text-blue-400 hover:underline '
-                          'font-semibold',
+                      classes: 'text-accent hover:underline font-semibold',
                       [Component.text('Flutter')],
                     ),
                     Component.text(' and '),
@@ -74,48 +70,36 @@ class Home extends StatelessComponent {
                       href: 'https://dart.dev',
                       target: Target.blank,
                       attributes: {'rel': 'noopener'},
-                      classes:
-                          'text-blue-600 dark:text-blue-400 hover:underline '
-                          'font-semibold',
+                      classes: 'text-accent hover:underline font-semibold',
                       [Component.text('Dart')],
                     ),
                     Component.text('.'),
                   ],
                 ),
                 // Social profile animated strips
-                div(
-                  classes:
-                      'profiles flex justify-center gap-6 text-slate-600 '
-                      'dark:text-slate-400',
-                  [
-                    for (final link in socialLinks)
-                      _buildSocialLink(
-                        link.href,
-                        link.title,
-                        '${link.iconClass} text-xl',
-                      ),
-                  ],
-                ),
+                div(classes: 'profiles flex justify-center gap-6 text-muted', [
+                  for (final link in socialLinks)
+                    _buildSocialLink(
+                      link.href,
+                      link.title,
+                      '${link.iconClass} text-xl',
+                    ),
+                ]),
               ],
             ),
 
             InteractivePostList(posts: clientPosts),
 
             // Footer
-            const div(
-              classes:
-                  'mt-16 text-center text-sm text-slate-600 '
-                  'dark:text-slate-400',
-              [
-                Component.text('Source: '),
-                a(
-                  href: 'https://github.com/kevmoo/kevmoo.com/',
-                  target: Target.blank,
-                  attributes: {'rel': 'noopener'},
-                  [Component.text('github.com/kevmoo/kevmoo.com')],
-                ),
-              ],
-            ),
+            const div(classes: 'mt-16 text-center text-sm text-muted', [
+              Component.text('Source: '),
+              a(
+                href: 'https://github.com/kevmoo/kevmoo.com/',
+                target: Target.blank,
+                attributes: {'rel': 'noopener'},
+                [Component.text('github.com/kevmoo/kevmoo.com')],
+              ),
+            ]),
           ]),
         ],
       ),

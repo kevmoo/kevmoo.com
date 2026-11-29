@@ -49,87 +49,77 @@ class PostPage extends StatelessComponent {
       Document.head(
         children: [link(href: '$siteUrl${post.permalink}', rel: 'canonical')],
       ),
-      div(
-        classes:
-            'bg-white dark:bg-slate-950 text-slate-700 dark:text-slate-200 '
-            'flex-1 flex flex-col',
-        [
-          Header(activePath: permalink),
-          div(classes: 'max-w-2xl w-full mx-auto px-6 py-16 flex-1', [
-            // Back link
-            const a(
-              href: '/',
+      div(classes: 'bg-surface text-ink flex-1 flex flex-col', [
+        Header(activePath: permalink),
+        div(classes: 'max-w-2xl w-full mx-auto px-6 py-16 flex-1', [
+          // Back link
+          const a(
+            href: '/',
+            classes:
+                'inline-flex items-center space-x-2 text-xs font-bold '
+                'text-muted hover:text-heading mb-12 transition-colors group',
+            [
+              span(
+                classes: 'group-hover:-translate-x-0.5 transition-transform',
+                [Component.text('←')],
+              ),
+              Component.text('Back to posts'),
+            ],
+          ),
+
+          // Article Header
+          header(classes: 'mb-12', [
+            Component.element(
+              tag: 'time',
               classes:
-                  'inline-flex items-center space-x-2 text-xs font-bold '
-                  'text-slate-600 dark:text-slate-400 hover:text-slate-900 '
-                  'dark:hover:text-white mb-12 transition-colors group',
-              [
-                span(
-                  classes: 'group-hover:-translate-x-0.5 transition-transform',
-                  [Component.text('←')],
-                ),
-                Component.text('Back to posts'),
-              ],
+                  'text-xs font-semibold text-accent uppercase '
+                  'tracking-wider mb-3 block',
+              children: [Component.text(dateString)],
             ),
-
-            // Article Header
-            header(classes: 'mb-12', [
-              Component.element(
-                tag: 'time',
+            h1(
+              classes:
+                  'text-3xl md:text-4xl font-black tracking-tight '
+                  'text-heading leading-tight '
+                  '${hasSubtitle ? 'mb-3' : 'mb-6'}',
+              [Component.text(post.title)],
+            ),
+            if (post.subTitle != null && post.subTitle!.isNotEmpty)
+              p(
                 classes:
-                    'text-xs font-semibold text-blue-600 dark:text-blue-400 '
-                    'uppercase tracking-wider mb-3 block',
-                children: [Component.text(dateString)],
+                    'text-lg md:text-xl text-muted '
+                    'font-medium leading-relaxed mb-6 italic',
+                [Component.text(post.subTitle!)],
               ),
-              h1(
-                classes:
-                    'text-3xl md:text-4xl font-black tracking-tight '
-                    'text-slate-950 dark:text-white leading-tight '
-                    '${hasSubtitle ? 'mb-3' : 'mb-6'}',
-                [Component.text(post.title)],
-              ),
-              if (post.subTitle != null && post.subTitle!.isNotEmpty)
-                p(
-                  classes:
-                      'text-lg md:text-xl text-slate-600 dark:text-slate-400 '
-                      'font-medium leading-relaxed mb-6 italic',
-                  [Component.text(post.subTitle!)],
-                ),
-              if (post.tags.isNotEmpty || project != null)
-                div(classes: 'flex items-center flex-wrap gap-x-2 gap-y-2', [
-                  if (project != null)
-                    a(
-                      href: '/projects#${project.id}',
-                      classes:
-                          'text-xs font-semibold text-blue-600 '
-                          'dark:text-blue-400 px-2.5 py-0.5 '
-                          'border border-blue-200 '
-                          'dark:border-blue-900 rounded-md '
-                          'bg-blue-50/50 dark:bg-blue-950/20 '
-                          'hover:underline',
-                      [Component.text('Project: ${project.name}')],
-                    ),
-                  ...post.tags.map(
-                    (tag) => span(
-                      classes:
-                          'text-xs font-semibold text-slate-600 '
-                          'dark:text-slate-300 bg-slate-50 dark:bg-slate-900 '
-                          'px-2.5 py-0.5 border border-slate-300 '
-                          'dark:border-slate-700 rounded-md',
-                      [Component.text(content.normalizeTag(tag))],
-                    ),
+            if (post.tags.isNotEmpty || project != null)
+              div(classes: 'flex items-center flex-wrap gap-x-2 gap-y-2', [
+                if (project != null)
+                  a(
+                    href: '/projects#${project.id}',
+                    classes:
+                        'text-xs font-semibold text-accent px-2.5 py-0.5 '
+                        'border border-blue-200 dark:border-blue-900 '
+                        'rounded-md bg-blue-50/50 dark:bg-blue-950/20 '
+                        'hover:underline',
+                    [Component.text('Project: ${project.name}')],
                   ),
-                ]),
-            ]),
-
-            // Article Body (Beautiful Prose)
-            article(classes: 'prose dark:prose-invert', [
-              RawText(post.contentHtml ?? ''),
-            ]),
+                ...post.tags.map(
+                  (tag) => span(
+                    classes:
+                        'text-xs font-semibold text-slate-600 '
+                        'dark:text-slate-300 bg-slate-50 dark:bg-slate-900 '
+                        'px-2.5 py-0.5 border border-slate-300 '
+                        'dark:border-slate-700 rounded-md',
+                    [Component.text(content.normalizeTag(tag))],
+                  ),
+                ),
+              ]),
           ]),
-          const Footer(),
-        ],
-      ),
+
+          // Article Body (Beautiful Prose)
+          article(classes: 'prose', [RawText(post.contentHtml ?? '')]),
+        ]),
+        const Footer(),
+      ]),
     ]);
   }
 }

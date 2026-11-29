@@ -166,8 +166,8 @@ class _InteractivePostListState extends State<InteractivePostList> {
                 Component.element(
                   tag: 'i',
                   classes:
-                      'fas fa-chevron-down text-xs text-slate-600 '
-                      'dark:text-slate-400 transition-transform '
+                      'fas fa-chevron-down text-xs text-muted '
+                      'transition-transform '
                       '${isMenuOpen ? 'rotate-180' : ''}',
                   children: [],
                 ),
@@ -283,7 +283,7 @@ class _DropdownItem extends StatelessComponent {
       if (isSelected)
         const Component.element(
           tag: 'i',
-          classes: 'fas fa-check text-blue-600 dark:text-blue-400 text-xs ml-2',
+          classes: 'fas fa-check text-accent text-xs ml-2',
           children: [],
         ),
     ],
